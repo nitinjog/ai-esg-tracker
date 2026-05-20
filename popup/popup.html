@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI ESG Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      <span class="logo-text">AI ESG Tracker</span>
+    </div>
+    <span class="badge-today" id="today-label">Today</span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-value" id="stat-tokens">—</span>
+      <span class="stat-label">Tokens</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-energy">—</span>
+      <span class="stat-label">Energy (est.)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-co2">—</span>
+      <span class="stat-label">CO₂ (est.)</span>
+    </div>
+  </div>
+
+  <div class="top-platform" id="top-platform-row" style="display:none">
+    <span class="top-platform-label">Top platform:</span>
+    <span class="top-platform-chip" id="top-platform-name"></span>
+  </div>
+
+  <div class="compensation-tip" id="compensation-tip">
+    <div class="tip-icon">🌱</div>
+    <div class="tip-text" id="tip-text">Send a message on any AI platform to start tracking.</div>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn-primary" id="btn-dashboard">View Full Dashboard →</button>
+    <button class="btn-ghost" id="btn-clear">Clear Data</button>
+  </div>
+
+  <div class="footer-note">
+    Estimates based on IEA 2024 &amp; Goldman Sachs 2024 research
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

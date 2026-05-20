@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI ESG Tracker — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-left">
+        <div class="logo-dot"></div>
+        <h1>AI ESG Tracker</h1>
+      </div>
+      <div class="header-right">
+        <button class="btn-export" id="btn-export-csv">Export CSV</button>
+        <button class="btn-export" id="btn-export-json">Export JSON</button>
+        <button class="btn-danger" id="btn-clear">Clear Data</button>
+      </div>
+    </header>
+
+    <!-- Time filter tabs -->
+    <div class="filter-tabs">
+      <button class="tab active" data-range="today">Today</button>
+      <button class="tab" data-range="7d">7 Days</button>
+      <button class="tab" data-range="30d">30 Days</button>
+      <button class="tab" data-range="all">All Time</button>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-value" id="total-tokens">0</div>
+        <div class="card-label">Total Tokens</div>
+        <div class="card-sub" id="total-sessions">0 sessions</div>
+      </div>
+      <div class="card card-energy">
+        <div class="card-value" id="total-energy">0 Wh</div>
+        <div class="card-label">Energy Used (est.)</div>
+        <div class="card-sub">≈ H100 inference @ 0.003 kWh/1k tokens</div>
+      </div>
+      <div class="card card-co2">
+        <div class="card-value" id="total-co2">0 g</div>
+        <div class="card-label">CO₂ Equivalent (est.)</div>
+        <div class="card-sub">@ 0.23 kg CO₂/kWh global avg</div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="charts-row">
+      <div class="chart-box">
+        <h2 class="chart-title">Tokens by Platform</h2>
+        <div class="chart-wrap">
+          <canvas id="chart-platforms"></canvas>
+        </div>
+      </div>
+      <div class="chart-box">
+        <h2 class="chart-title">Energy &amp; CO₂ Over Time</h2>
+        <div class="chart-wrap">
+          <canvas id="chart-timeline"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compensation section -->
+    <section class="compensation-section">
+      <h2 class="section-title">
+        <span class="section-icon">🌍</span>
+        Offset Your AI Carbon Footprint
+      </h2>
+      <p class="section-desc">Based on your filtered usage — dynamic suggestions to compensate for estimated CO₂.</p>
+      <div class="compensation-grid">
+        <div class="comp-card">
+          <div class="comp-icon">❄️</div>
+          <div class="comp-body">
+            <div class="comp-value" id="comp-ac">—</div>
+            <div class="comp-label">Turn off AC</div>
+            <div class="comp-sub">1500W air conditioner</div>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon">🌳</div>
+          <div class="comp-body">
+            <div class="comp-value" id="comp-trees">—</div>
+            <div class="comp-label">Plant trees</div>
+            <div class="comp-sub">~60g CO₂ absorbed/tree/day</div>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon">💡</div>
+          <div class="comp-body">
+            <div class="comp-value" id="comp-led">—</div>
+            <div class="comp-label">Switch off LED lights</div>
+            <div class="comp-sub">10W LED bulb</div>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon">🚗</div>
+          <div class="comp-body">
+            <div class="comp-value" id="comp-car">—</div>
+            <div class="comp-label">Skip car travel</div>
+            <div class="comp-sub">avg 120g CO₂/km</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session log table -->
+    <section class="table-section">
+      <div class="table-header">
+        <h2 class="section-title" style="margin-bottom:0">Session Log</h2>
+        <span class="table-count" id="session-count">0 records</span>
+      </div>
+      <div class="table-wrap">
+        <table id="session-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Platform</th>
+              <th>Input Tokens</th>
+              <th>Output Tokens</th>
+              <th>Total Tokens</th>
+              <th>Energy (est.)</th>
+              <th>CO₂ (est.)</th>
+            </tr>
+          </thead>
+          <tbody id="session-tbody"></tbody>
+        </table>
+        <div class="table-empty" id="table-empty">No sessions recorded yet. Start chatting on any AI platform.</div>
+      </div>
+    </section>
+
+    <!-- Research citations -->
+    <footer class="page-footer">
+      <p><strong>Research sources (energy estimates):</strong></p>
+      <ul>
+        <li>IEA (2024). <em>Electricity 2024: Analysis and Forecast to 2026.</em> International Energy Agency.</li>
+        <li>Goldman Sachs Research (2024). <em>AI is set to drive 160% increase in data center power demand.</em></li>
+        <li>Patterson, D. et al. (2021). <em>Carbon and the Cloud: Energy and Policy Considerations for Deep Learning.</em></li>
+        <li>Grid carbon intensity: IEA (2023) global average 0.23 kg CO₂/kWh.</li>
+      </ul>
+      <p class="disclaimer">All values are <strong>estimates</strong>. Actual energy varies by model size, data center efficiency, and utilization. Range in literature: 0.001–0.010 kWh per 1,000 tokens.</p>
+    </footer>
+
+  </div>
+
+  <script src="chart.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
